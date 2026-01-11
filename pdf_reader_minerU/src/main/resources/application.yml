@@ -1,0 +1,42 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/app_pdf?useSSL=false&useUnicode=true&characterEncoding=UTF-8&serverTimezone=GMT%2b8&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+  servlet:
+    multipart:
+      max-file-size: 200MB
+      max-request-size: 200MB
+
+server:
+  port: 8080
+  tomcat:
+    max-swallow-size: -1
+
+app:
+  base-url: http://10.10.204.123:8080
+  file:
+    upload-dir: ./uploads
+  jwt:
+    secret: vdsergsrw3443twrfxs3334rwertyuiuythrgefwdfghyt4532q
+    expiration-ms: 86400000   # 1 day
+  admin:
+    password: 1234567890
+
+# Third-party API placeholders (填入真实值后可在服务中使用)
+thirdparty:
+  mineru:
+    api-task-url: https://mineru.net/api/v4/extract/task/
+    api-task-status-url: https://mineru.net/api/v4/extract/task/
+    token: eyJ0eXBlIjoiSldUIiwiYWxnIjoiSFM1MTIifQ.eyJqdGkiOiI1NDgwMDgyNiIsInJvbCI6IlJPTEVfUkVHSVNURVIiLCJpc3MiOiJPcGVuWExhYiIsImlhdCI6MTc2NzY3OTU4MiwiY2xpZW50SWQiOiJsa3pkeDU3bnZ5MjJqa3BxOXgydyIsInBob25lIjoiMTM2NTE4MTYzNTYiLCJvcGVuSWQiOm51bGwsInV1aWQiOiJhNmYwOTkwOS0zNjc5LTRhYmQtOTcwNi1lYzc1MTlkOTk2ODUiLCJlbWFpbCI6IiIsImV4cCI6MTc2ODg4OTE4Mn0.WMKEf1htWO2pDAX2qdFdaf4UXVZC9znOd8gVEJTjY3TBGaikMVvw3UzxYk9dGeyjNHDGaFTHo2u--FbD7oJzsA
+    max-retries: 30
+    retry-delay-ms: 2500
+  qwen:
+    api-url: https://dashscope.aliyuncs.com/compatible-mode/v1/
+    api-key: sk-a4eafca2e3ba45bdb87160e2ed949225
+    model: qwen-plus
